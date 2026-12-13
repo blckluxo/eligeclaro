@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-11T20:26:44.781616+00:00",
+  "source": "SIES - Subsecretaría de Educación Superior (mifuturo.cl/sies/)",
+  "sources": {
+    "instituciones": {
+      "source_file": "Buscador_Instituciones_2026_2027_SIES.xlsx",
+      "records": 116,
+      "skipped_rows": 2
+    },
+    "carreras_genericas": {
+      "source_file": "Buscador_Estadísticas_Carreras_2026_2027_SIES.xlsx",
+      "records": 253,
+      "skipped_rows": 2
+    },
+    "empleabilidad": {
+      "source_file": "Buscador_Empleabilidad_Ingresos_2026_2027_SIES.xlsx",
+      "records": 1715,
+      "skipped_rows": 2
+    },
+    "programas": {
+      "source_file": "Buscador_de_Carreras_2025_2026_SIES.xlsx",
+      "records": 9898,
+      "skipped_rows": 2,
+      "duplicate_codes": []
+    },
+    "informes": {
+      "records": 370,
+      "power_bi": 3
+    }
+  },
+  "files": {
+    "instituciones.json": {
+      "bytes": 295329,
+      "mb": 0.282
+    },
+    "carreras_genericas.json": {
+      "bytes": 286610,
+      "mb": 0.273
+    },
+    "empleabilidad.json": {
+      "bytes": 999213,
+      "mb": 0.953
+    },
+    "programas.json": {
+      "bytes": 13450579,
+      "mb": 12.827
+    },
+    "search_index.json": {
+      "bytes": 3419300,
+      "mb": 3.261
+    },
+    "informes.json": {
+      "bytes": 179987,
+      "mb": 0.172
+    },
+    "data_quality_report.json": {
+      "bytes": 4211,
+      "mb": 0.004
+    }
+  },
+  "total_gold_mb": 17.772
+}

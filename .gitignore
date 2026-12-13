@@ -1,0 +1,32 @@
+# Datos crudos e intermedios (no versionar en Git)
+data/raw/
+data/silver/
+
+# Nota sobre data/gold/:
+# Los artefactos Gold generados (~5-15 MB) pueden mantenerse sin trackear y publicarse
+# en GitHub Releases, o versionarse si se desea despliegue directo desde el repo.
+# Descomenta la línea siguiente si prefieres no commitear los JSON Gold:
+# data/gold/*.json
+# !data/gold/metadata.json
+# !data/gold/data_quality_report.json
+
+# Python
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Node / Next.js
+web/node_modules/
+web/.next/
+web/out/
+
+# Sistema operativo / IDE
+.DS_Store
+Thumbs.db
+
+# Archivos locales ajenos al proyecto
+*.exe
+Guion_Hook_5_TeDedico.pdf
