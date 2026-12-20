@@ -23,10 +23,10 @@ web/node_modules/
 web/.next/
 web/out/
 
+# Variables de entorno locales (mantener .env.example en Git)
+.env*.local
+web/.env*.local
+
 # Sistema operativo / IDE
 .DS_Store
 Thumbs.db
-
-# Archivos locales ajenos al proyecto
-*.exe
-Guion_Hook_5_TeDedico.pdf

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -55,6 +55,63 @@ import {
 import { CompareMetricsBars } from "@/components/charts/compare-metrics-bars";
 
 const PAES_STORAGE_KEY = "eligeclaro_paes_v1";
+const EMPTY_PAES_JSON = JSON.stringify(EMPTY_PAES_SCORES);
+
+let paesMemoryRaw: string | null = null;
+const paesListeners = new Set<() => void>();
+
+function subscribePaesStore(listener: () => void): () => void {
+  paesListeners.add(listener);
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === PAES_STORAGE_KEY || e.key === null) {
+      paesMemoryRaw = null;
+      listener();
+    }
+  };
+  window.addEventListener("storage", onStorage);
+  return () => {
+    paesListeners.delete(listener);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+function getPaesSnapshot(): string {
+  try {
+    const raw = window.localStorage.getItem(PAES_STORAGE_KEY);
+    return raw ?? paesMemoryRaw ?? EMPTY_PAES_JSON;
+  } catch {
+    return paesMemoryRaw ?? EMPTY_PAES_JSON;
+  }
+}
+
+function getPaesServerSnapshot(): string {
+  return EMPTY_PAES_JSON;
+}
+
+function parsePaesScores(raw: string): PaesScores {
+  try {
+    const parsed = JSON.parse(raw) as Partial<PaesScores>;
+    if (parsed && typeof parsed === "object") {
+      return { ...EMPTY_PAES_SCORES, ...parsed };
+    }
+  } catch {
+    // ignore parse errors
+  }
+  return EMPTY_PAES_SCORES;
+}
+
+function writePaesScores(next: PaesScores): void {
+  const serialized = JSON.stringify(next);
+  paesMemoryRaw = serialized;
+  try {
+    window.localStorage.setItem(PAES_STORAGE_KEY, serialized);
+  } catch {
+    // ignore storage errors
+  }
+  for (const listener of paesListeners) {
+    listener();
+  }
+}
 
 interface ComparadorClientProps {
   initialMode: "programas" | "carreras";
@@ -91,35 +148,27 @@ export function ComparadorClient({
 
   // Simulador Financiamiento + PAES
   const [financingMode, setFinancingMode] = useState<FinancingMode>("completo");
-  const [paesScores, setPaesScores] = useState<PaesScores>(EMPTY_PAES_SCORES);
-  const [paesHydrated, setPaesHydrated] = useState(false);
+  const paesRaw = useSyncExternalStore(
+    subscribePaesStore,
+    getPaesSnapshot,
+    getPaesServerSnapshot
+  );
+  const paesScores = useMemo(() => parsePaesScores(paesRaw), [paesRaw]);
+  const setPaesScores = useCallback(
+    (updater: PaesScores | ((prev: PaesScores) => PaesScores)) => {
+      const current = parsePaesScores(getPaesSnapshot());
+      const next = typeof updater === "function" ? updater(current) : updater;
+      writePaesScores(next);
+    },
+    []
+  );
   const [simulatorOpen, setSimulatorOpen] = useState(true);
 
-  useEffect(() => {
+  const [prevInitialMode, setPrevInitialMode] = useState(initialMode);
+  if (prevInitialMode !== initialMode) {
+    setPrevInitialMode(initialMode);
     setMode(initialMode);
-  }, [initialMode]);
-
-  useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(PAES_STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as Partial<PaesScores>;
-        setPaesScores({ ...EMPTY_PAES_SCORES, ...parsed });
-      }
-    } catch {
-      // ignore storage errors
-    }
-    setPaesHydrated(true);
-  }, []);
-
-  useEffect(() => {
-    if (!paesHydrated) return;
-    try {
-      window.localStorage.setItem(PAES_STORAGE_KEY, JSON.stringify(paesScores));
-    } catch {
-      // ignore storage errors
-    }
-  }, [paesScores, paesHydrated]);
+  }
 
   // Hidratar URL desde CompareContext en modo programas si URL no tiene ?p=
   useEffect(() => {
@@ -137,7 +186,6 @@ export function ComparadorClient({
   useEffect(() => {
     const trimmed = searchQuery.trim();
     if (trimmed.length < 2) {
-      setSearchResults([]);
       return;
     }
     const ctrl = new AbortController();
@@ -164,6 +212,7 @@ export function ComparadorClient({
     };
   }, [searchQuery, mode]);
 
+  const visibleSearchResults = searchQuery.trim().length < 2 ? [] : searchResults;
   const activeIds = mode === "programas" ? urlCodes : urlCareerIds;
   const activeCount = mode === "programas" ? programItems.length : genericItems.length;
 
@@ -493,7 +542,11 @@ export function ComparadorClient({
             <input
               type="text"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                const val = e.target.value;
+                setSearchQuery(val);
+                if (val.trim().length < 2) setSearchResults([]);
+              }}
               placeholder={
                 mode === "programas"
                   ? `Agregar programa específico (${activeCount}/4)... Ej: Enfermería U de Chile`
@@ -503,9 +556,9 @@ export function ComparadorClient({
             />
           </div>
 
-          {searchResults.length > 0 ? (
+          {visibleSearchResults.length > 0 ? (
             <div className="absolute left-0 right-0 top-full mt-1.5 z-20 bg-white border border-[#E6E3DC] rounded-xl shadow-xl p-2 space-y-1 max-h-72 overflow-y-auto">
-              {searchResults.map((res) => {
+              {visibleSearchResults.map((res) => {
                 const already = activeIds.includes(res.id);
                 return (
                   <button

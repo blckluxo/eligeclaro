@@ -25,23 +25,20 @@ const NAV_LINKS = [
 export function SiteHeader() {
   const pathname = usePathname();
   const { items: compareItems } = useCompare();
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [searchOpenPath, setSearchOpenPath] = useState<string | null>(null);
+  const [mobileOpenPath, setMobileOpenPath] = useState<string | null>(null);
+  const searchOpen = searchOpenPath === pathname;
+  const mobileOpen = mobileOpenPath === pathname;
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setSearchOpen((prev) => !prev);
+        setSearchOpenPath((prev) => (prev === pathname ? null : pathname));
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
-
-  useEffect(() => {
-    setMobileOpen(false);
-    setSearchOpen(false);
   }, [pathname]);
 
   return (
@@ -99,7 +96,7 @@ export function SiteHeader() {
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => setSearchOpen(true)}
+              onClick={() => setSearchOpenPath(pathname)}
               className="inline-flex items-center gap-2.5 h-9 px-3 rounded-lg bg-white border border-[#E6E3DC] hover:border-[#C9C4B8] text-sm text-[#57554F] transition-colors"
               aria-label="Abrir búsqueda rápida"
             >
@@ -114,7 +111,9 @@ export function SiteHeader() {
 
             <button
               type="button"
-              onClick={() => setMobileOpen((prev) => !prev)}
+              onClick={() =>
+                setMobileOpenPath((prev) => (prev === pathname ? null : pathname))
+              }
               className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[#E6E3DC] bg-white text-[#141413]"
               aria-label="Menú"
             >
@@ -132,6 +131,7 @@ export function SiteHeader() {
                 <Link
                   key={link.href}
                   href={link.href}
+                  onClick={() => setMobileOpenPath(null)}
                   className={`block px-3 py-2 rounded-lg text-sm font-medium ${
                     active
                       ? "bg-[#EEF3FF] text-[#1B4FD8]"
@@ -150,7 +150,7 @@ export function SiteHeader() {
       </header>
 
       {searchOpen ? (
-        <CommandSearchModal onClose={() => setSearchOpen(false)} />
+        <CommandSearchModal onClose={() => setSearchOpenPath(null)} />
       ) : null}
     </>
   );
@@ -175,7 +175,6 @@ function CommandSearchModal({ onClose }: { onClose: () => void }) {
   useEffect(() => {
     const trimmed = query.trim();
     if (trimmed.length < 2) {
-      setData(null);
       return;
     }
     const ctrl = new AbortController();
@@ -210,11 +209,13 @@ function CommandSearchModal({ onClose }: { onClose: () => void }) {
     router.push(`/carreras?q=${encodeURIComponent(query.trim())}`);
   };
 
+  const activeData = query.trim().length >= 2 ? data : null;
+
   const hasResults =
-    data &&
-    (data.carreras_genericas.length > 0 ||
-      data.instituciones.length > 0 ||
-      data.programas.length > 0);
+    activeData &&
+    (activeData.carreras_genericas.length > 0 ||
+      activeData.instituciones.length > 0 ||
+      activeData.programas.length > 0);
 
   return (
     <div
@@ -237,7 +238,14 @@ function CommandSearchModal({ onClose }: { onClose: () => void }) {
             ref={inputRef}
             type="text"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              const val = e.target.value;
+              setQuery(val);
+              if (val.trim().length < 2) {
+                setData(null);
+                setLoading(false);
+              }
+            }}
             placeholder="Ej: Enfermería, Ingeniería Informática, U de Chile, Valparaíso..."
             className="flex-1 text-sm text-[#141413] placeholder:text-[#7C7970] bg-transparent outline-none"
           />
@@ -258,20 +266,20 @@ function CommandSearchModal({ onClose }: { onClose: () => void }) {
             <div className="py-8 text-center text-sm text-[#57554F]">
               Escribe al menos 2 letras para buscar entre 9.898 programas, 253 carreras y 116 instituciones.
             </div>
-          ) : !loading && data && !hasResults ? (
+          ) : !loading && activeData && !hasResults ? (
             <div className="py-8 text-center text-sm text-[#57554F]">
               No encontramos resultados para &ldquo;{query}&rdquo;.
             </div>
           ) : null}
 
-          {data && data.carreras_genericas.length > 0 ? (
+          {activeData && activeData.carreras_genericas.length > 0 ? (
             <div>
               <div className="px-2 pb-1.5 text-[11px] font-mono uppercase tracking-wider text-[#7C7970] flex items-center gap-1.5">
                 <GraduationCap className="w-3.5 h-3.5" />
                 <span>Carreras (Estadística nacional de sueldos)</span>
               </div>
               <div className="space-y-1">
-                {data.carreras_genericas.map((item) => (
+                {activeData.carreras_genericas.map((item) => (
                   <Link
                     key={item.id}
                     href={`/carrera/${item.id}`}
@@ -293,14 +301,14 @@ function CommandSearchModal({ onClose }: { onClose: () => void }) {
             </div>
           ) : null}
 
-          {data && data.instituciones.length > 0 ? (
+          {activeData && activeData.instituciones.length > 0 ? (
             <div>
               <div className="px-2 pb-1.5 text-[11px] font-mono uppercase tracking-wider text-[#7C7970] flex items-center gap-1.5">
                 <Building2 className="w-3.5 h-3.5" />
                 <span>Instituciones</span>
               </div>
               <div className="space-y-1">
-                {data.instituciones.map((item) => (
+                {activeData.instituciones.map((item) => (
                   <Link
                     key={item.id}
                     href={`/institucion/${item.id}`}
@@ -322,14 +330,14 @@ function CommandSearchModal({ onClose }: { onClose: () => void }) {
             </div>
           ) : null}
 
-          {data && data.programas.length > 0 ? (
+          {activeData && activeData.programas.length > 0 ? (
             <div>
               <div className="px-2 pb-1.5 text-[11px] font-mono uppercase tracking-wider text-[#7C7970] flex items-center gap-1.5">
                 <MapPin className="w-3.5 h-3.5" />
                 <span>Programas por sede y jornada</span>
               </div>
               <div className="space-y-1">
-                {data.programas.map((item) => (
+                {activeData.programas.map((item) => (
                   <Link
                     key={item.id}
                     href={`/programa/${item.id}`}

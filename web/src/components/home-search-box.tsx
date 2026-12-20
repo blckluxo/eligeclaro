@@ -23,7 +23,6 @@ export function HomeSearchBox() {
   useEffect(() => {
     const trimmed = query.trim();
     if (trimmed.length < 2) {
-      setResults(null);
       return;
     }
     const ctrl = new AbortController();
@@ -56,12 +55,14 @@ export function HomeSearchBox() {
     router.push(`/carreras?q=${encodeURIComponent(query.trim())}`);
   };
 
+  const activeResults = query.trim().length >= 2 ? results : null;
+
   const hasDropdown =
     focused &&
-    results &&
-    (results.carreras_genericas.length > 0 ||
-      results.instituciones.length > 0 ||
-      results.programas.length > 0);
+    activeResults &&
+    (activeResults.carreras_genericas.length > 0 ||
+      activeResults.instituciones.length > 0 ||
+      activeResults.programas.length > 0);
 
   return (
     <div className="relative max-w-3xl">
@@ -76,7 +77,11 @@ export function HomeSearchBox() {
             value={query}
             onFocus={() => setFocused(true)}
             onBlur={() => setTimeout(() => setFocused(false), 180)}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              const val = e.target.value;
+              setQuery(val);
+              if (val.trim().length < 2) setResults(null);
+            }}
             placeholder="Busca una carrera, universidad, IP, CFT o región..."
             aria-label="Buscar carrera o institución"
             className="w-full py-2 text-base text-[#141413] placeholder:text-[#7C7970] bg-transparent outline-none"
@@ -91,15 +96,15 @@ export function HomeSearchBox() {
         </button>
       </form>
 
-      {hasDropdown && results ? (
+      {hasDropdown && activeResults ? (
         <div className="absolute left-0 right-0 top-full mt-2 z-30 bg-white border border-[#E6E3DC] rounded-xl shadow-xl p-3 space-y-3 max-h-96 overflow-y-auto">
-          {results.carreras_genericas.length > 0 ? (
+          {activeResults.carreras_genericas.length > 0 ? (
             <div>
               <div className="px-2 pb-1 text-[11px] font-mono uppercase tracking-wider text-[#7C7970] flex items-center gap-1.5">
                 <GraduationCap className="w-3.5 h-3.5" />
                 <span>Carreras (Ingresos y Empleabilidad Nacional)</span>
               </div>
-              {results.carreras_genericas.map((c) => (
+              {activeResults.carreras_genericas.map((c) => (
                 <Link
                   key={c.id}
                   href={`/carrera/${c.id}`}
@@ -112,13 +117,13 @@ export function HomeSearchBox() {
             </div>
           ) : null}
 
-          {results.instituciones.length > 0 ? (
+          {activeResults.instituciones.length > 0 ? (
             <div>
               <div className="px-2 pb-1 text-[11px] font-mono uppercase tracking-wider text-[#7C7970] flex items-center gap-1.5">
                 <Building2 className="w-3.5 h-3.5" />
                 <span>Instituciones</span>
               </div>
-              {results.instituciones.map((i) => (
+              {activeResults.instituciones.map((i) => (
                 <Link
                   key={i.id}
                   href={`/institucion/${i.id}`}
@@ -131,13 +136,13 @@ export function HomeSearchBox() {
             </div>
           ) : null}
 
-          {results.programas.length > 0 ? (
+          {activeResults.programas.length > 0 ? (
             <div>
               <div className="px-2 pb-1 text-[11px] font-mono uppercase tracking-wider text-[#7C7970] flex items-center gap-1.5">
                 <MapPin className="w-3.5 h-3.5" />
                 <span>Programas por sede</span>
               </div>
-              {results.programas.map((p) => (
+              {activeResults.programas.map((p) => (
                 <Link
                   key={p.id}
                   href={`/programa/${p.id}`}

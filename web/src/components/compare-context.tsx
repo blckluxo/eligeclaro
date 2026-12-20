@@ -1,6 +1,12 @@
 "use client";
 
-import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useMemo,
+  useSyncExternalStore,
+} from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, Scale, Trash2, X } from "lucide-react";
@@ -22,36 +28,73 @@ interface CompareContextValue {
 
 const STORAGE_KEY = "mifuturo_compare_v1";
 const MAX_COMPARE = 4;
+const EMPTY_JSON = "[]";
+
+let memoryRaw: string | null = null;
+const listeners = new Set<() => void>();
+
+function subscribeCompareStore(listener: () => void): () => void {
+  listeners.add(listener);
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === STORAGE_KEY || e.key === null) {
+      memoryRaw = null;
+      listener();
+    }
+  };
+  window.addEventListener("storage", onStorage);
+  return () => {
+    listeners.delete(listener);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+function getCompareSnapshot(): string {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    return raw ?? memoryRaw ?? EMPTY_JSON;
+  } catch {
+    return memoryRaw ?? EMPTY_JSON;
+  }
+}
+
+function getCompareServerSnapshot(): string {
+  return EMPTY_JSON;
+}
+
+function parseCompareItems(raw: string): CompareSelection[] {
+  try {
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) {
+      return parsed.slice(0, MAX_COMPARE);
+    }
+  } catch {
+    // ignore parse errors
+  }
+  return [];
+}
+
+function writeCompareItems(next: CompareSelection[]): void {
+  const serialized = JSON.stringify(next.slice(0, MAX_COMPARE));
+  memoryRaw = serialized;
+  try {
+    window.localStorage.setItem(STORAGE_KEY, serialized);
+  } catch {
+    // ignore storage errors
+  }
+  for (const listener of listeners) {
+    listener();
+  }
+}
 
 const CompareContext = createContext<CompareContextValue | null>(null);
 
 export function CompareProvider({ children }: { children: React.ReactNode }) {
-  const [items, setItems] = useState<CompareSelection[]>([]);
-  const [hydrated, setHydrated] = useState(false);
-
-  useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) {
-          setItems(parsed.slice(0, MAX_COMPARE));
-        }
-      }
-    } catch {
-      // ignore storage errors
-    }
-    setHydrated(true);
-  }, []);
-
-  useEffect(() => {
-    if (!hydrated) return;
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-    } catch {
-      // ignore storage errors
-    }
-  }, [items, hydrated]);
+  const raw = useSyncExternalStore(
+    subscribeCompareStore,
+    getCompareSnapshot,
+    getCompareServerSnapshot
+  );
+  const items = useMemo(() => parseCompareItems(raw), [raw]);
 
   const has = useCallback(
     (codigo: string) => items.some((i) => i.codigo_unico === codigo),
@@ -59,24 +102,25 @@ export function CompareProvider({ children }: { children: React.ReactNode }) {
   );
 
   const toggle = useCallback((item: CompareSelection) => {
-    setItems((prev) => {
-      const exists = prev.some((i) => i.codigo_unico === item.codigo_unico);
-      if (exists) {
-        return prev.filter((i) => i.codigo_unico !== item.codigo_unico);
-      }
-      if (prev.length >= MAX_COMPARE) {
-        return prev;
-      }
-      return [...prev, item];
-    });
+    const prev = parseCompareItems(getCompareSnapshot());
+    const exists = prev.some((i) => i.codigo_unico === item.codigo_unico);
+    if (exists) {
+      writeCompareItems(prev.filter((i) => i.codigo_unico !== item.codigo_unico));
+      return;
+    }
+    if (prev.length >= MAX_COMPARE) {
+      return;
+    }
+    writeCompareItems([...prev, item]);
   }, []);
 
   const remove = useCallback((codigo: string) => {
-    setItems((prev) => prev.filter((i) => i.codigo_unico !== codigo));
+    const prev = parseCompareItems(getCompareSnapshot());
+    writeCompareItems(prev.filter((i) => i.codigo_unico !== codigo));
   }, []);
 
   const clear = useCallback(() => {
-    setItems([]);
+    writeCompareItems([]);
   }, []);
 
   return (

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState, useTransition } from "react";
+import React, { useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -64,11 +64,13 @@ export function CarrerasExplorer({
   const [loading, setLoading] = useState(false);
   const [, startTransition] = useTransition();
 
-  useEffect(() => {
+  const [prevInitialData, setPrevInitialData] = useState(initialData);
+  if (prevInitialData !== initialData) {
+    setPrevInitialData(initialData);
     setData(initialData);
     setFilters(initialFilters);
     setSearchInput(initialFilters.q);
-  }, [initialData, initialFilters]);
+  }
 
   const applyFilters = async (next: FiltersState) => {
     setFilters(next);

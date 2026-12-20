@@ -37,7 +37,7 @@ web/ (Búsqueda instantánea, fichas unificadas, comparador y analítica)
 │   ├── transforms/           # Transformadores por dominio
 │   ├── tests/                # Tests unitarios y de integridad Gold
 │   └── build_gold.py         # Orquestador principal
-└── web/                      # Frontend Next.js + TypeScript (Fase 1 UI)
+└── web/                      # Frontend Next.js App Router + TypeScript + Tailwind
     └── src/types/sies.ts     # Contratos TypeScript generados desde el esquema Gold
 ```
 
@@ -52,6 +52,33 @@ python -m pipeline.build_gold
 # Ejecutar suite de tests (unitarios + integridad Gold)
 python -m unittest discover -s pipeline/tests -v
 ```
+
+## Cómo ejecutar la aplicación web
+
+Requisitos: Node.js 22+ y npm.
+
+```bash
+cd web
+npm install
+
+# Desarrollo local (http://localhost:3000)
+npm run dev
+
+# Validación de tipos, lint, tests y build de producción
+npm run typecheck
+npm run lint
+npm run test
+npm run build
+```
+
+## Despliegue (Vercel / Producción)
+
+- **Root Directory:** `web` (el archivo `web/next.config.ts` ya define `outputFileTracingRoot` hacia la raíz del monorepo e incluye `../data/gold/*.json`).
+- **Variables de entorno:** opcionalmente define `NEXT_PUBLIC_SITE_URL` (ver [`web/.env.example`](web/.env.example)) para que `metadataBase`, `robots.txt` y `sitemap.xml` apunten a tu dominio final. En Vercel, si se omite, se usa `VERCEL_URL` automáticamente; en local cae en `http://localhost:3000`.
+
+## Licencia
+
+El código de este proyecto se distribuye bajo la licencia [MIT](LICENSE). Los datos oficiales de educación superior pertenecen al Ministerio de Educación de Chile (SIES) y se redistribuyen únicamente con fines informativos y de acceso ciudadano.
 
 ## Atribución y Fuente Oficial
 
