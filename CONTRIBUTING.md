@@ -45,7 +45,7 @@ Si necesitas regenerar `data/gold/` desde cero con `python -m pipeline.build_gol
 - `Buscador_Estadisticas_Carreras_2026_2027_SIES.xlsx`
 - `Buscador_de_Carreras_2025_2026_SIES.xlsx`
 
-(La búsqueda en `pipeline/config.py` ignora tildes y mayúsculas en el nombre del archivo.)
+(La búsqueda en `pipeline/config.py` ignora tildes y mayúsculas en el nombre del archivo. Puedes verificarlas antes de correr el ETL con `python -m pipeline.check_sources` y revisar el runbook anual completo en [`docs/data-sources.md`](docs/data-sources.md).)
 
 ## Política de datos y Pull Requests
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
 import { getInformesCatalog, getMetadata } from "@/lib/sies-store";
 import { InformesExplorer } from "@/components/informes-explorer";
@@ -25,12 +26,20 @@ export default function InformesPage() {
           </p>
         </div>
 
-        <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#EAF7F2] border border-[#C2E9D9] text-xs font-medium text-[#0E7C5B]">
-          <ShieldCheck className="w-4 h-4 shrink-0" />
-          <span>
-            Calidad ETL: {quality.passed ? "Aprobada" : "Con observaciones"} ·{" "}
-            {meta.total_gold_mb} MB Gold
-          </span>
+        <div className="flex flex-col sm:items-end gap-1.5">
+          <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#EAF7F2] border border-[#C2E9D9] text-xs font-medium text-[#0E7C5B]">
+            <ShieldCheck className="w-4 h-4 shrink-0" />
+            <span>
+              Calidad ETL: {quality.passed ? "Aprobada" : "Con observaciones"} ·{" "}
+              {meta.total_gold_mb} MB Gold
+            </span>
+          </div>
+          <Link
+            href="/datos"
+            className="text-xs font-semibold text-[#1B4FD8] hover:underline"
+          >
+            Ver metodología, auditoría completa y descargas Gold →
+          </Link>
         </div>
       </div>
 

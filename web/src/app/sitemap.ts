@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/instituciones`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/comparar`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/informes`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${siteUrl}/datos`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
   ];
 
   const iesRoutes: MetadataRoute.Sitemap = listInstituciones().map((ies) => ({

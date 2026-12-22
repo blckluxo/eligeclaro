@@ -16,6 +16,7 @@ import { IncomeTrajectoryChart } from "@/components/charts/income-trajectory-cha
 import { PercentileRangeBar } from "@/components/charts/percentile-range-bar";
 import { GenderSplitBar } from "@/components/charts/enrollment-bars";
 import { CompareButton } from "@/components/compare-button";
+import { ReportDataIssueBanner } from "@/components/report-data-issue";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -346,6 +347,12 @@ export default async function CarreraGenericaPage({ params }: PageProps) {
           </div>
         ) : null}
       </section>
+
+      <ReportDataIssueBanner
+        entityType="Carrera genérica"
+        titleSuffix={`${carrera.nombre} (${iesTypeLabel(carrera.tipo_ies)})`}
+        identifier={`${carrera.id} — ${carrera.nombre} (${iesTypeLabel(carrera.tipo_ies)})`}
+      />
     </div>
   );
 }
