@@ -1,0 +1,46 @@
+name: Propuesta de mejora
+description: Sugiere una nueva funcionalidad, visualización o mejora técnica para EligeClaro.
+title: "[Mejora]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ¡Gracias por proponer ideas para **EligeClaro**! Cuanto más concreto sea el caso de uso, más fácil será evaluarlo e implementarlo.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área de la propuesta
+      options:
+        - Explorador / Buscador
+        - Fichas (Institución, Carrera o Programa)
+        - Comparador
+        - Pipeline ETL / Nuevos datasets SIES
+        - Accesibilidad / Diseño / UX
+        - Infraestructura / CI / DX
+        - Documentación
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema o necesidad
+      description: ¿Qué necesidad de estudiantes, familias o investigadores resuelve esta idea?
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Solución propuesta
+      description: Describe cómo te imaginas la funcionalidad o mejora.
+    validations:
+      required: true
+
+  - type: textarea
+    id: references
+    attributes:
+      label: Referencias o alternativas
+      description: Opcional. Enlaces a fuentes SIES, ejemplos de UI u otras alternativas consideradas.

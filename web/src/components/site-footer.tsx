@@ -47,6 +47,22 @@ export function SiteFooter() {
           <Link href="/informes" className="hover:text-[#141413]">
             Informes y Calidad de Datos
           </Link>
+          <a
+            href="https://github.com/blckluxo/eligeclaro"
+            target="_blank"
+            rel="noreferrer"
+            className="hover:text-[#141413]"
+          >
+            GitHub
+          </a>
+          <a
+            href="https://github.com/blckluxo/eligeclaro/issues/new/choose"
+            target="_blank"
+            rel="noreferrer"
+            className="hover:text-[#141413]"
+          >
+            Reportar un error
+          </a>
         </div>
       </div>
     </footer>

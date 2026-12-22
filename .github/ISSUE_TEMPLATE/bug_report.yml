@@ -1,0 +1,71 @@
+name: Reporte de bug
+description: Informa un error técnico en la aplicación web o en el pipeline ETL.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por ayudarnos a mejorar **EligeClaro**.
+        Si el problema es una cifra incorrecta o desactualizada del SIES, utiliza el formulario **Reporte de dato SIES**.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área afectada
+      options:
+        - Aplicación web (frontend / rutas)
+        - Buscador o comparador
+        - Pipeline ETL (Python)
+        - Documentación / configuración
+        - Otro
+    validations:
+      required: true
+
+  - type: input
+    id: url
+    attributes:
+      label: URL o ruta afectada
+      description: Enlace, ruta de Next.js (ej. `/carreras`, `/programa/I93S1C8J1V2`) o módulo Python.
+      placeholder: https://eligeclaro.vercel.app/...
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Descripción del problema
+      description: Explica de forma clara qué salió mal.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducir
+      description: Enumera los pasos exactos para ver el error.
+      placeholder: |
+        1. Ir a '...'
+        2. Buscar o hacer clic en '...'
+        3. Observar el error
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Comportamiento esperado
+      description: ¿Qué debería haber ocurrido?
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Entorno
+      description: Navegador/SO o versiones de Node.js / Python si es en local.
+      placeholder: Chrome 131 / Windows 11 — o — Node 22 / Python 3.12
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs, errores o capturas de pantalla
+      description: Opcional. Pega trazas de consola o adjunta capturas si ayudan a entender el bug.

@@ -1,0 +1,56 @@
+name: Reporte de dato SIES
+description: Informa un dato inconsistente, desactualizado, un enlace de malla roto o un error de parseo.
+title: "[Dato SIES]: "
+labels: ["data", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Los datos mostrados en **EligeClaro** provienen del portal oficial **Mi Futuro — SIES** del Ministerio de Educación de Chile.
+        Usa este formulario para reportar errores de transformación, enlaces de malla caídos o desfases respecto a la fuente oficial.
+
+  - type: dropdown
+    id: entity_type
+    attributes:
+      label: Tipo de entidad
+      options:
+        - Programa / Sede
+        - Carrera genérica
+        - Institución
+        - Malla curricular (enlace roto o incorrecto)
+        - Informe SIES / Biblioteca
+        - Otro
+    validations:
+      required: true
+
+  - type: input
+    id: identifier
+    attributes:
+      label: Código único o enlace en EligeClaro
+      description: Ej. código SIES (`I93S1C8J1V2`), nombre de la carrera/institución o URL de la ficha.
+      placeholder: I93S1C8J1V2 o https://eligeclaro.vercel.app/programa/...
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: ¿Qué dato está incorrecto y cuál debería ser?
+      description: Indica el campo, el valor mostrado actualmente y el valor correcto esperado.
+    validations:
+      required: true
+
+  - type: input
+    id: source_url
+    attributes:
+      label: Fuente oficial de verificación
+      description: Enlace a mifuturo.cl, DEMRE o sitio oficial de la institución donde se puede contrastar el dato.
+      placeholder: https://www.mifuturo.cl/...
+    validations:
+      required: false
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Contexto adicional
+      description: Opcional. Capturas o notas sobre la cohorte/año correspondiente.

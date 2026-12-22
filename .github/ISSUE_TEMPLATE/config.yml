@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Documentación del proyecto
+    url: https://github.com/blckluxo/eligeclaro/tree/main/docs
+    about: Revisa la arquitectura y el diccionario de datos Gold antes de abrir un issue.
+  - name: Reportar una vulnerabilidad de seguridad
+    url: https://github.com/blckluxo/eligeclaro/security/advisories/new
+    about: No abras un issue público para problemas de seguridad; usa GitHub Security Advisories.
+  - name: Fuente oficial SIES — Mi Futuro
+    url: https://www.mifuturo.cl/sies/
+    about: Consulta los archivos oficiales publicados por la Subsecretaría de Educación Superior (MINEDUC).

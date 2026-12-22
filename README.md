@@ -1,6 +1,15 @@
 # EligeClaro (SIES Chile)
 
+[![CI](https://github.com/blckluxo/eligeclaro/actions/workflows/ci.yml/badge.svg)](https://github.com/blckluxo/eligeclaro/actions/workflows/ci.yml)
+[![Licencia: MIT](https://img.shields.io/badge/Licencia-MIT-green.svg)](LICENSE)
+[![Datos SIES](https://img.shields.io/badge/Datos-SIES%202026--2027-blue.svg)](https://www.mifuturo.cl/sies/)
+[![Stack](https://img.shields.io/badge/Stack-Next.js%2015%20%7C%20Python%203.11%2B-black.svg)](#arquitectura)
+
 Plataforma open source moderna, rápida y sin fricción para explorar, comparar y analizar los datos oficiales de educación superior en Chile del **SIES (Servicio de Información de Educación Superior)** del Ministerio de Educación.
+
+- **Demo (placeholder, actualizable):** [eligeclaro.vercel.app](https://eligeclaro.vercel.app)
+- **Repositorio:** [github.com/blckluxo/eligeclaro](https://github.com/blckluxo/eligeclaro)
+- **¿Encontraste un bug o un dato SIES inconsistente?** [Abre un Issue](https://github.com/blckluxo/eligeclaro/issues/new/choose)
 
 ## Arquitectura
 
@@ -57,6 +66,8 @@ python -m unittest discover -s pipeline/tests -v
 
 Requisitos: Node.js 22+ y npm.
 
+> **Nota para colaboradores:** Para desarrollar o probar la interfaz web **no necesitas descargar `data/raw/`**. El repositorio ya incluye los datasets procesados en `data/gold/`.
+
 ```bash
 cd web
 npm install
@@ -70,6 +81,28 @@ npm run lint
 npm run test
 npm run build
 ```
+
+## Roadmap
+
+- **Fase 1 — MVP público (completada)**
+  - Pipeline ETL reproducible en Python con validación de calidad (`data_quality_report.json`) y verificación de enlaces de mallas.
+  - Búsqueda global instantánea, explorador con filtros, fichas de institución/carrera genérica/programa, comparador lado a lado con estado en URL y biblioteca de informes SIES.
+  - Fundamentos open source: CI en GitHub Actions, Dependabot, formularios de Issues/PR y guías comunitarias.
+- **Fase 2 — Próximos hitos**
+  - Simulador de postulación con puntajes PAES + NEM/Ranking usando las ponderaciones oficiales.
+  - Indicador de retorno estimado en el comparador (arancel total considerando duración real vs. ingreso al 4° año).
+  - Series históricas 2007–2026 en formato Parquet consultadas en el navegador con **DuckDB-WASM**.
+  - Tests E2E y auditorías de accesibilidad en CI.
+
+## Contribuir y Comunidad
+
+Las contribuciones de código, pruebas, documentación y reportes de calidad de datos son bienvenidas:
+
+- [Guía de contribución (`CONTRIBUTING.md`)](CONTRIBUTING.md)
+- [Código de conducta (`CODE_OF_CONDUCT.md`)](CODE_OF_CONDUCT.md)
+- [Política de seguridad (`SECURITY.md`)](SECURITY.md)
+- [Historial de cambios (`CHANGELOG.md`)](CHANGELOG.md)
+- [Issues y reportes de datos SIES](https://github.com/blckluxo/eligeclaro/issues/new/choose)
 
 ## Despliegue (Vercel / Producción)
 
