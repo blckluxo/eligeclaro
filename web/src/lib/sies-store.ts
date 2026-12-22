@@ -63,6 +63,28 @@ function resolveGoldDir(): string {
   );
 }
 
+export const GOLD_DOWNLOAD_FILES = [
+  "instituciones.json",
+  "carreras_genericas.json",
+  "empleabilidad.json",
+  "programas.json",
+  "search_index.json",
+  "informes.json",
+  "metadata.json",
+  "data_quality_report.json",
+] as const;
+
+export type GoldDownloadFile = (typeof GOLD_DOWNLOAD_FILES)[number];
+
+const GOLD_FILE_SET = new Set<string>(GOLD_DOWNLOAD_FILES);
+
+export function readGoldRawFile(filename: string): Buffer | null {
+  if (!GOLD_FILE_SET.has(filename)) return null;
+  const filePath = path.join(resolveGoldDir(), filename);
+  if (!fs.existsSync(filePath)) return null;
+  return fs.readFileSync(filePath);
+}
+
 function readJson<T>(dir: string, file: string): T {
   const raw = fs.readFileSync(path.join(dir, file), "utf-8");
   return JSON.parse(raw) as T;

@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/badges";
 import { EnrollmentBars } from "@/components/charts/enrollment-bars";
 import { InstitucionProgramasTable } from "@/components/institucion-programas-table";
+import { ReportDataIssueBanner } from "@/components/report-data-issue";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -222,6 +223,12 @@ export default async function InstitucionDetailPage({ params }: PageProps) {
         </div>
         <InstitucionProgramasTable programas={programas} />
       </section>
+
+      <ReportDataIssueBanner
+        entityType="Institución"
+        titleSuffix={ies.nombre}
+        identifier={`cod_institucion ${ies.cod_institucion} — ${ies.nombre}`}
+      />
     </div>
   );
 }
