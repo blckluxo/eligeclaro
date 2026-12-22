@@ -2,7 +2,7 @@
 
 Plataforma open source moderna, rápida y sin fricción para explorar, comparar y analizar los datos oficiales de educación superior en Chile del **SIES (Servicio de Información de Educación Superior)** del Ministerio de Educación.
 
-## Arquitectura (Opción A — Zero-Backend)
+## Arquitectura
 
 El proyecto separa completamente el **pipeline ETL reproducible en Python** de la **aplicación web estática/cliente en Next.js**:
 
