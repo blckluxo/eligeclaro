@@ -11,6 +11,18 @@ Plataforma open source moderna, rápida y sin fricción para explorar, comparar 
 - **Repositorio:** [github.com/blckluxo/eligeclaro](https://github.com/blckluxo/eligeclaro)
 - **¿Encontraste un bug o un dato SIES inconsistente?** [Abre un Issue](https://github.com/blckluxo/eligeclaro/issues/new/choose)
 
+## Vista previa
+
+![Demo de EligeClaro: búsqueda rápida Ctrl+K, ficha de carrera y comparador](docs/assets/demo.gif)
+
+| Portada y búsqueda rápida | Explorador de carreras y filtros |
+| :---: | :---: |
+| ![Portada de EligeClaro](docs/assets/home.png) | ![Explorador de carreras 2026](docs/assets/carreras.png) |
+
+| Ficha de carrera (ingresos P10–P90 y retención) | Comparador 2.0 lado a lado |
+| :---: | :---: |
+| ![Ficha de Ingeniería Civil en Computación e Informática](docs/assets/carrera-detalle.png) | ![Comparador 2.0 de programas](docs/assets/comparar.png) |
+
 ## Arquitectura
 
 El proyecto separa completamente el **pipeline ETL reproducible en Python** de la **aplicación web estática/cliente en Next.js**:
