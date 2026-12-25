@@ -47,6 +47,9 @@ export function SiteFooter() {
           <Link href="/informes" className="hover:text-[#141413]">
             Informes y Calidad de Datos
           </Link>
+          <Link href="/datos" className="hover:text-[#141413]">
+            Datos y Metodología
+          </Link>
           <a
             href="https://github.com/blckluxo/eligeclaro"
             target="_blank"

@@ -20,6 +20,7 @@ const NAV_LINKS = [
   { href: "/instituciones", label: "Instituciones" },
   { href: "/comparar", label: "Comparar" },
   { href: "/informes", label: "Informes SIES" },
+  { href: "/datos", label: "Datos abiertos" },
 ];
 
 export function SiteHeader() {

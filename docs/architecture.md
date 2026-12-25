@@ -1,4 +1,4 @@
-# Arquitectura de Software — MiFuturo Open (Opción A)
+# Arquitectura de Software — EligeClaro
 
 ## 1. Visión General
 
@@ -69,3 +69,4 @@ Para evitar mezclar filas de distinto nivel, el modelo Gold separa 4 entidades r
 - **ADR-02 — Datos crudos fuera de Git**: `data/raw/` (407 MB) y `data/silver/` permanecen en `.gitignore`. El repositorio versiona el código ETL, esquemas, tests y documentación.
 - **ADR-03 — Contratos de datos y tipado estricto**: Toda la limpieza (sentinels `'s/i'`, `'n/a'`, `'-'`, montos CLP, tramos de ingreso en texto español y normalización de `tipo_ies`) ocurre en Python con pruebas automatizadas, reflejándose en interfaces TypeScript exactas (`web/src/types/sies.ts`).
 - **ADR-04 — Estado en URL (Shareable State)**: Los filtros y comparaciones de carreras/instituciones vivirán en query params para permitir compartir enlaces directos sin necesidad de cuentas de usuario.
+- **ADR-05 — Almacenamiento de `data/gold/` (Git en Fase 1 → GitHub Releases en Fase 2)**: Los artefactos Gold (`17,77 MB` en 8 JSON; `1,19 MB` comprimidos) se mantienen versionados en Git durante Fase 1 para ofrecer clonado y despliegue en Vercel con fricción cero. Se evita Git LFS por cuotas de ancho de banda y se migrará a **GitHub Releases + descarga en build** (con manifiesto SHA-256) al superar 3–4 cohortes o al incorporar series históricas Parquet 2007–2026 en Fase 2. Ver análisis completo y runbook anual en [docs/data-sources.md](data-sources.md).

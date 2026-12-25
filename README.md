@@ -42,6 +42,7 @@ web/ (Búsqueda instantánea, fichas unificadas, comparador y analítica)
 - **Documentación detallada**:
   - [Arquitectura de Software y ADRs](docs/architecture.md)
   - [Diccionario de Datos Gold](docs/data-dictionary.md)
+  - [Manifiesto de Fuentes SIES y Runbook Anual](docs/data-sources.md)
 
 ## Estructura del Repositorio
 
@@ -67,6 +68,9 @@ web/ (Búsqueda instantánea, fichas unificadas, comparador y analítica)
 Requisitos: Python 3.11+ y `openpyxl`.
 
 ```bash
+# Verificar que las fuentes crudas estén presentes en data/raw/
+python -m pipeline.check_sources
+
 # Construir los datasets Gold desde data/raw/
 python -m pipeline.build_gold
 

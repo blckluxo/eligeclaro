@@ -1,4 +1,4 @@
-# Diccionario de Datos Gold — MiFuturo Open
+# Diccionario de Datos Gold — EligeClaro
 
 ## 1. Reglas Globales de Limpieza SIES
 

@@ -29,6 +29,7 @@ import { IncomeTrajectoryChart } from "@/components/charts/income-trajectory-cha
 import { PercentileRangeBar } from "@/components/charts/percentile-range-bar";
 import { PaesWeightsBar } from "@/components/charts/paes-weights-bar";
 import { GenderSplitBar } from "@/components/charts/enrollment-bars";
+import { ReportDataIssueBanner } from "@/components/report-data-issue";
 
 interface PageProps {
   params: Promise<{ codigo: string }>;
@@ -559,6 +560,12 @@ export default async function ProgramaDetailPage({ params }: PageProps) {
           </div>
         </section>
       ) : null}
+
+      <ReportDataIssueBanner
+        entityType="Programa / Sede"
+        titleSuffix={`${programa.nombre_carrera} (${enriched.nombre_institucion})`}
+        identifier={`${programa.codigo_unico} — ${programa.nombre_carrera} (${enriched.nombre_institucion}, ${programa.sede ?? programa.region ?? ""})`}
+      />
     </div>
   );
 }
